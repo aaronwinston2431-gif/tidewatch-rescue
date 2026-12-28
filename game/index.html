@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=4">
+<meta name="color-scheme" content="dark">
+<title>潮汐小队 · 群岛救援</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand">
+   <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#75d7cd" stroke-width="1.5"/><path d="M13 28L24 8L35 28L24 24Z" fill="#f8ce88"/><path d="M7 32Q12 29 17 32T27 32T37 32T42 32M13 37Q17 35 22 37T32 37" fill="none" stroke="#83eadb" stroke-linecap="round" stroke-width="2"/></svg>
+   <div><h1>潮汐小队</h1><span>TIDEWATCH</span></div>
+  </div>
+  <nav id="missions" aria-label="选择行动"></nav>
+  <div class="tools"><button id="how" title="操作说明"><b>?</b><span> 手册</span></button><button id="reset" title="重试本关" aria-label="重试本关">↻<span> 重试</span></button></div>
+ </header>
+ <article>
+  <section class="sea">
+   <div class="bar">
+    <div class="location"><span class="lamp"></span><strong id="zone">北岸航标站</strong><span id="climate"></span></div>
+    <div class="readout">
+     <span id="tide"></span><span id="rateLabel">潮窗</span><time id="clock"></time>
+    </div>
+   </div>
+   <div id="field">
+    <canvas id="map" tabindex="0" aria-label="战术海图，点击艇身选择，点击目标移动，拖框多选"></canvas>
+    <div id="pauseFlag" hidden>规划中 · 允许下令</div>
+    <div id="toast" hidden aria-live="polite"></div>
+    <div id="result" hidden>
+     <div class="summary" role="dialog" aria-labelledby="endTitle">
+      <small id="endBadge"></small><h2 id="endTitle"></h2><div id="stars">★★★</div>
+      <p id="endText"></p><p id="endHint"></p>
+      <div class="resultBtns"><button id="retry">再次行动</button><button id="next">下一海域 →</button></div>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <div class="smallBtns">
+     <button id="all" title="选择全部活跃艇">全选 <kbd>A</kbd></button>
+     <button id="multi" aria-pressed="false" title="点按多选">多选</button>
+     <button id="chain" aria-pressed="false" title="开启后追加航点">追加 <kbd>⇧</kbd></button>
+     <button id="stop" title="停止选中艇">停艇 <kbd>S</kbd></button>
+    </div>
+    <div class="playBtns">
+     <button id="rate" aria-label="切换模拟速度">1×</button>
+     <button id="play" class="primary">开始行动</button>
+    </div>
+   </footer>
+  </section>
+  <aside>
+   <div class="mission">
+    <div class="eyebrow"><span id="missionNo"></span><span id="best"></span></div>
+    <h2 id="missionName"></h2><p id="brief"></p>
+    <div class="count"><strong>观测舱入库</strong><b id="amount"></b></div>
+    <div id="cargo"></div>
+   </div>
+   <div class="fleet">
+    <div class="eyebrow"><span>救援编队</span><span id="selection"></span></div>
+    <div id="cards"></div>
+   </div>
+   <div class="radio">
+    <strong id="call">指挥频道</strong>
+    <div id="radioMessage" aria-live="polite"></div>
+   </div>
+  </aside>
+ </article>
+ <div class="tips"><span><i class="mint"></i>点艇或拖框选择</span><span><i class="amber"></i>点观测舱，停稳 2 秒</span>
+  <span><i class="coral"></i>躲开预警圈</span><span>空格暂停规划 · Shift 追加航点</span></div>
+ <dialog id="guide">
+  <form method="dialog"><button aria-label="关闭操作手册" id="closeHelp">×</button></form>
+  <small>海图操作手册</small>
+  <h2>先接舱，再归港</h2>
+  <p>把地图上的金色观测舱送回蓝色归港区。每艇装载上限 2 舱，每舱减速 16%。全部入库后，所有仍有动力的艇都要返回港区。</p>
+  <h3>下令</h3>
+  <p>单击友艇、点舰卡或按 1 / 2 / 3。拖框多选，Shift 切换单艇，A 全选。左击空水面或目标舱移动，右击始终下达航行命令。停止用 S。按住 Shift 点水面可逐一追加，最多 8 个航点。接舱时须结束航线，距舱 54 像素内停稳 2 秒。</p>
+  <p>触屏可点多选、追加和停艇。也能点右侧 A–D 舱按钮直接前往，点已在艇上的舱按钮让对应船只回港。空格可暂停后调整路线，暂停时装备不启动。按 1× 可切换速度。</p>
+  <h3>看潮与避险</h3>
+  <p>双箭头区域每 18 秒换向。巡逻机进入视野时才显示，点它可指定优先反制。直射无法穿过礁石，预警圈锁定 1.2 秒后才爆开。艇只失能会丢下舱，队友能重新接驳。全部失能或潮窗关闭时行动失败。</p>
+  <h3>装备与星级</h3>
+  <ul id="skills"></ul>
+  <p>装备可通过舰卡按钮或 Q / W / E 启动，无需事先选艇。通关得一星，全程无失能加一星，剩余时间至少 30% 再加一星。换关和重试会重开本场，保留最佳星数。</p>
+  <button class="primary" id="doneHelp">返回海图</button>
+ </dialog>
+</main>
+<script src="../shared/chart.js"></script><script src="../shared/paint.js"></script>
+<script src="model.js"></script><script src="deck.js"></script>
+</body></html>

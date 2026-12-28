@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮汐小队 · 指令复盘与验收</title>
+<style>
+*{box-sizing:border-box}body{background:#0f2531;color:#e8eee6;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;margin:0}
+main{max-width:1160px;width:calc(100% - 28px);margin:24px auto}
+h1,h2{margin:0;line-height:1.35;font-size:24px}h2{font-size:19px}
+p{color:#abc3ca;margin:6px 0 12px}
+button,select,a{background:#1c3947;color:#eff5ec;border:1px solid #426170;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none}
+a{display:inline-block}button:hover,a:hover{border-color:#9fd8cb}
+hgroup,#bar,#buttons,#scrub,#lead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+hgroup,#lead{justify-content:space-between}hgroup{margin-bottom:14px}
+#bar{margin-bottom:13px}#play,#rerun{font-weight:660;color:#17333b;background:#a3e6d0}
+#panel{display:grid;grid-template-columns:3fr 1fr;gap:14px;margin:12px 0 20px}
+#container,#events,#checks{border:1px solid #3e5c69;border-radius:12px;background:#132e3b;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:13/8}
+#scrub{padding:9px 14px}input{flex:1;accent-color:#91dfcd;min-width:110px}
+output{font:14px Consolas,monospace;color:#f3ce87}
+#events{padding:17px}ol{margin:10px 0;padding:0;list-style:none;font-size:13px;color:#c2d7df}
+li{padding:4px 0;border-bottom:1px solid #274853}
+li b{color:#8edace;font:12px Consolas,monospace;padding-right:7px}
+#stats,#total,#outcome{color:#ffda91}
+#outcome,#stats{display:block;margin-top:12px}
+#checks{padding:18px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 7px;text-align:left;border-bottom:1px solid #29444e}
+thead{color:#c9dedd;background:#204452}.yes{color:#9bf5cb}.no{color:#ff9680}td:first-child{min-width:48px;font-weight:bold}
+@media(max-width:760px){#panel{grid-template-columns:1fr}#events{padding:12px}h1{font-size:20px}main{margin:16px auto}button,select,a{font-size:13px;padding:6px 9px}#checks{padding:9px}td,th{padding:6px 4px}td:nth-child(2){min-width:35px}#bar{gap:6px}}
+</style>
+</head>
+<body><main>
+<hgroup><h1>潮汐小队 · 复盘台</h1><a href="../game/index.html">返回可玩版 ↗</a></hgroup>
+<p>四段记录均由玩家可下达的命令组成。拖动进度条会从原始地图重新计算，右侧显示最近的接驳、入库、预警和装备事件。复盘不会写入游戏成绩。</p>
+<div id="bar">
+ <select id="trace" aria-label="操作轨迹"></select>
+ <div id="buttons">
+  <button id="play">播放指令</button><button id="restart">回起点</button>
+  <button id="once">前进 1 步</button><button id="jump">终局核对</button>
+ </div>
+</div>
+<div id="panel">
+ <div id="container"><canvas id="map" aria-label="回放海图"></canvas>
+ <div id="scrub"><input id="seek" aria-label="当前步数" type="range" min="0" value="0"><output id="step"></output></div></div>
+ <div id="events"><h2>航行记录</h2><span id="stats"></span><ol></ol><b id="outcome"></b></div>
+</div>
+<section id="checks"><div id="lead"><h2>可执行验收</h2><span id="total" aria-live="polite">正在运行</span><button id="rerun">重新检查</button></div>
+<p>每次检查从全新状态开始。单元场景会设置边界条件，最后四条只使用正常操作命令。布局与触控请另按试玩单核对。</p>
+<table><thead><tr><th>结果</th><th>需求</th><th>检查内容</th><th>可复核结果</th></tr></thead><tbody id="report"></tbody></table></section>
+</main>
+<script src="../shared/chart.js"></script><script src="../shared/paint.js"></script>
+<script src="../game/model.js"></script><script src="runs.js"></script><script src="check.js"></script>
+<script src="review.js"></script>
+</body></html>

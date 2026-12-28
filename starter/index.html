@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐小队 · 起始工程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e202f;color:#d5edeb;font:15px/1.65 "Microsoft YaHei UI",sans-serif}
+main{width:min(1040px,95%);margin:20px auto}
+h1{margin:0;font-size:23px;letter-spacing:.05em}small{color:#f8ca80;font-size:14px}
+p{margin:9px 0 13px}canvas{width:100%;display:block;aspect-ratio:13/8;border-radius:12px;margin:12px 0;touch-action:none}
+nav{display:flex;gap:7px;flex-wrap:wrap}button{color:inherit;border-radius:7px;background:#1e4051;border:1px solid #496878;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#97e0d3;color:#142d32}#prompt{color:#ffde9f}a{color:#9bdacb}
+</style>
+</head><body>
+<main>
+ <h1>潮汐小队　<small>起始工程</small></h1>
+ <p>单选救援艇，点水面试航。这个原型只支持直线，遇到岛屿会原地停下。先用现有地图完成绕礁寻路，再添加编队、救援和巡逻机。</p>
+ <nav id="tools"></nav>
+ <canvas id="map" aria-label="单艇直线试航海图"></canvas>
+ <p id="prompt" aria-live="polite"></p>
+ <a href="../REQUIREMENTS.md">原始需求</a>
+</main>
+<script src="../shared/chart.js"></script><script src="../shared/paint.js"></script><script src="start.js"></script>
+</body></html>

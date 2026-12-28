@@ -1,0 +1,153 @@
+{
+  "project": "Tidewatch Tactical Rescue",
+  "order": 15387,
+  "available_units": 1,
+  "entry": "game/index.html",
+  "source": "ORIGIN.md",
+  "files": [
+    {
+      "path": "README.md",
+      "format": "md",
+      "size": 4022,
+      "sha256": "670c2646715c7526df3f823b3a96b95805e9e9803d90b38598ac9ccaf5855547"
+    },
+    {
+      "path": "REQUIREMENTS.md",
+      "format": "md",
+      "size": 3933,
+      "sha256": "faf496b7046b76e27656e8cfd7ff93df03fc29f40f778c23bf528a508a4c3128"
+    },
+    {
+      "path": "DEVELOPMENT.md",
+      "format": "md",
+      "size": 3053,
+      "sha256": "ea0843ec57a477591da2fcaa6dd1fa195d13167e5b3cf60f55bc3c436a5e798b"
+    },
+    {
+      "path": "ORIGIN.md",
+      "format": "md",
+      "size": 1974,
+      "sha256": "a3902a7a2f184efb6f2f9c6edd85d272c03be603a5c1ca6c6aeeef41c4e393d4"
+    },
+    {
+      "path": "PLAYTEST.md",
+      "format": "md",
+      "size": 4583,
+      "sha256": "8c2de137fa8f9798eac1ea5040e184d8e8942fd5db0703d0d712fd043aea1862"
+    },
+    {
+      "path": "shared/chart.js",
+      "format": "js",
+      "size": 3445,
+      "sha256": "abfec26749343a350e54820629a2e011b407129ca992b386560d9a7329454d72"
+    },
+    {
+      "path": "shared/paint.js",
+      "format": "js",
+      "size": 15904,
+      "sha256": "4f4f1e894f70227e4be0efcfb77a2b82fb119d7caa56223e8666c2e8dd85fbb0"
+    },
+    {
+      "path": "starter/index.html",
+      "format": "html",
+      "size": 1392,
+      "sha256": "dbd3ba402530994edf743ef02c658f8f1af6621ba4377de74aa855a7452976c9"
+    },
+    {
+      "path": "starter/start.js",
+      "format": "js",
+      "size": 2328,
+      "sha256": "f4cd6db5b579380a8b6c074dcb1d471952bf2673c44cac3de149324583fc8d15"
+    },
+    {
+      "path": "game/index.html",
+      "format": "html",
+      "size": 5126,
+      "sha256": "7c7d73ce7f39a8d567537cb1e353522b126ceb133c2f02e1c78f83308926e021"
+    },
+    {
+      "path": "game/model.js",
+      "format": "js",
+      "size": 15969,
+      "sha256": "a60d4acbfacfc4cc30ab0b044a77e585d7744a2dec5f26802ba19d7d7d42f406"
+    },
+    {
+      "path": "game/deck.js",
+      "format": "js",
+      "size": 12353,
+      "sha256": "25495080398098f3727c0d9c3d4dd6e4c6edef875b69650778e11cb8ae994454"
+    },
+    {
+      "path": "game/deck.css",
+      "format": "css",
+      "size": 10975,
+      "sha256": "c3ef2aae1bd55fcd1a4ecc86345cc571b0322e3f412178573a73622899cd7b12"
+    },
+    {
+      "path": "tests/acceptance.html",
+      "format": "html",
+      "size": 3802,
+      "sha256": "5e198c5678ca422215b34373067cab09c0a21e6ee967f4a47981e0b3331ded46"
+    },
+    {
+      "path": "tests/check.js",
+      "format": "js",
+      "size": 10838,
+      "sha256": "55217076b13d71f139395d5680dce92ba552e716f7921aca3d43c6149d7ef1ed"
+    },
+    {
+      "path": "tests/review.js",
+      "format": "js",
+      "size": 3265,
+      "sha256": "2edac3c02787fed0a292ba725b03211338d37722d2effbe71f64708d68d2ef93"
+    },
+    {
+      "path": "tests/runs.js",
+      "format": "js",
+      "size": 3166,
+      "sha256": "f542dedd73bd6dc48cde36775ad9011495cd1561835c7e2986e11388873f8101"
+    },
+    {
+      "path": "evidence/01-brief.png",
+      "format": "png",
+      "size": 562987,
+      "sha256": "367ae06258d3419fa9b38a5b82b1099c091c2d52036b5542abf0deabfb63e756"
+    },
+    {
+      "path": "evidence/02-route.png",
+      "format": "png",
+      "size": 592338,
+      "sha256": "3ac05cf3ad5f05ce9ddc5a89c630a46c67f281c20de2378b40992e15358f60de"
+    },
+    {
+      "path": "evidence/03-shield.png",
+      "format": "png",
+      "size": 688725,
+      "sha256": "db7e15b79b56b68cf37568e2c4441c41b5e7b1b20a5c34d387907ccf7621db2f"
+    },
+    {
+      "path": "evidence/04-harbor.png",
+      "format": "png",
+      "size": 363887,
+      "sha256": "e7459acd9046c5616065cee9d732516b42c34dcb694432d31c757ef791f7dd83"
+    },
+    {
+      "path": "evidence/05-review.png",
+      "format": "png",
+      "size": 648600,
+      "sha256": "3daab5ea3b863fb5088604b1c8986cc733d8977eb941e79efb49f3a61dea005c"
+    },
+    {
+      "path": "evidence/06-prototype.png",
+      "format": "png",
+      "size": 589110,
+      "sha256": "3b0ca599f5f5c0d79520cd0a8571ef2d2daa05666256ab4900fc71af06783b9c"
+    },
+    {
+      "path": "evidence/07-compact.png",
+      "format": "png",
+      "size": 190538,
+      "sha256": "b275e351454a08e70c7f8c2a6b3ba309eaf09f01c4776359056605391ea35436"
+    }
+  ]
+}
